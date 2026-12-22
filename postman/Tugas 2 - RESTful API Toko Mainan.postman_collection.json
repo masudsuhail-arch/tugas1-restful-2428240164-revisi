@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "90fba055-757c-4f3d-8018-0e6ce23d2657",
+    "name": "Tugas 2 - RESTful API Toko Mainan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58914518",
+    "_collection_link": "https://go.postman.co/collection/58914518-90fba055-757c-4f3d-8018-0e6ce23d2657?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "GET All Toys",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"NPM matches and data is array\", function () {",
+                  "  pm.expect(jsonData.npm).to.eql(\"2428240164\");",
+                  "  pm.expect(jsonData.data).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Toy by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"NPM matches and data is object\", function () {",
+                  "  pm.expect(jsonData.npm).to.eql(\"2428240164\");",
+                  "  pm.expect(jsonData.data).to.be.an(\"object\");",
+                  "  pm.expect(jsonData.data).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Toy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"NPM matches and toyId saved\", function () {",
+                  "  pm.expect(jsonData.npm).to.eql(\"2428240164\");",
+                  "  pm.expect(jsonData.data).to.be.an(\"object\");",
+                  "  pm.expect(jsonData.data).to.have.property(\"id\");",
+                  "  pm.environment.set(\"toyId\", jsonData.data.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nama\":\"Puzzle Kayu\",\r\n    \"kategoriUsia\":\"4-7\",\r\n    \"harga\":85000,\"stok\":12\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/toys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Update Toy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"NPM matches and updated data object exists\", function () {",
+                  "  pm.expect(jsonData.npm).to.eql(\"2428240164\");",
+                  "  pm.expect(jsonData.data).to.be.an(\"object\");",
+                  "  pm.expect(jsonData.data).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama\": \"Puzzle Kayu Revisi\",\r\n  \"kategoriUsia\": \"4-7\",\r\n  \"harga\": 90000,\r\n  \"stok\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/toys/{{toyId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys",
+                "{{toyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Toy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"NPM matches on delete\", function () {",
+                  "  pm.expect(jsonData.npm).to.eql(\"2428240164\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys/{{toyId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys",
+                "{{toyId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative / Error",
+      "item": [
+        {
+          "name": "GET Invalid ID (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message exists\", function () {",
+                  "  pm.expect(jsonData).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys/abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Not Found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Not found message exists\", function () {",
+                  "  pm.expect(jsonData).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Invalid Payload (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Validation message exists\", function () {",
+                  "  pm.expect(jsonData).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/toys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toys"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
